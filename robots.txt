@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modaseyahimesh4-jpg.github.io/cadwork-byhm/sitemap.xml

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAD work.byHM — Mechanical CAD Drafting, Framed Posters &amp; Wooden Trays</title>
+    <meta
+      name="description"
+      content="Shop custom framed car posters, superhero posters, minimalist quote frames, handcrafted wooden trays, and precision 2D/3D mechanical CAD drafting by CAD work.byHM."
+    />
+    <meta property="og:title" content="CAD work.byHM — Drafting &amp; Custom Frames" />
+    <meta
+      property="og:description"
+      content="2D drawings, 3D models, isometric views, car &amp; superhero framed posters, minimalist quote frames, and wooden trays."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0D1F3C" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <!-- Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="CAD work.byHM Home">
+          <img src="favicon.svg" alt="" class="brand-logo" width="42" height="42" />
+          <span class="brand-text">
+            <span class="brand-name">CAD work.byHM</span>
+            <span class="brand-sub">Drafting &amp; Custom Frames</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#products" class="nav-link">Products</a>
+          <a href="#cad-services" class="nav-link">CAD Drafting</a>
+          <a href="#how-to-order" class="nav-link">How to Order</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Open shopping cart">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span>Cart</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">@cadwork.byhm · Studio Shop</span>
+            <h1 class="hero-title" id="hero-heading">
+              Mechanical precision &amp; <span class="hero-accent">framed studio art.</span>
+            </h1>
+            <p class="hero-lead">
+              From clean 2D drawings, 3D models, and isometric CAD views to matte black framed car posters, superhero art, minimalist quote frames, and handcrafted wooden trays.
+            </p>
+            <div class="hero-ctas">
+              <a href="#products" class="btn btn-navy btn-lg">
+                Browse Products
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#cad-services" class="btn btn-outline btn-lg">Custom CAD Work</a>
+            </div>
+            <div class="hero-meta">
+              <div class="meta-stat">
+                <span class="meta-value">2D · 3D · Iso</span>
+                <span class="meta-label">Mechanical CAD drafting</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-value">Matte Black</span>
+                <span class="meta-label">Ready-to-hang frames</span>
+              </div>
+              <div class="meta-stat">
+                <span class="meta-value">Live Catalog</span>
+                <span class="meta-label">Updated via Google Sheets</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame">
+              <img
+                src="assets/hero-showcase.jpg"
+                alt="Sunlit studio desk showing a framed sports car poster, walnut wooden organizer tray, and isometric CAD sketch"
+                width="1200"
+                height="900"
+              />
+              <div class="hero-caption">
+                <span><strong>Studio Collection</strong> · Frames, Trays &amp; CAD</span>
+                <span>Made to order</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Product Catalog -->
+      <section class="section" id="products" aria-labelledby="products-heading">
+        <div class="container">
+          <div class="catalog-header">
+            <div>
+              <span class="eyebrow">Shop the Catalog</span>
+              <h2 class="section-title" id="products-heading">Frames, trays &amp; drafting.</h2>
+            </div>
+            <div class="catalog-source" id="catalog-source" title="Catalog source">
+              <span class="source-dot" id="source-dot"></span>
+              <span id="source-label">Studio Catalog</span>
+            </div>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter products by category">
+              <button type="button" class="filter-pill is-active" data-category="All" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-pill" data-category="Quote Posters" role="tab" aria-selected="false">Quote Posters</button>
+              <button type="button" class="filter-pill" data-category="Car Posters" role="tab" aria-selected="false">Car Posters</button>
+              <button type="button" class="filter-pill" data-category="Superhero Posters" role="tab" aria-selected="false">Superhero Posters</button>
+              <button type="button" class="filter-pill" data-category="Wooden Trays" role="tab" aria-selected="false">Wooden Trays</button>
+              <button type="button" class="filter-pill" data-category="CAD Services" role="tab" aria-selected="false">CAD Services</button>
+            </div>
+
+            <div class="search-box">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Search posters, cars, trays..."
+                aria-label="Search products"
+              />
+            </div>
+          </div>
+
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Mechanical CAD Drafting Section -->
+      <section class="section section-navy" id="cad-services" aria-labelledby="cad-heading">
+        <div class="container cad-grid">
+          <div class="cad-media">
+            <img
+              src="assets/cad-drafting.jpg"
+              alt="Dark navy CAD workstation showing a 3D isometric mechanical bracket model and 2D blueprint drawing"
+              width="900"
+              height="1200"
+            />
+          </div>
+
+          <div>
+            <span class="eyebrow eyebrow-cyan">Mechanical CAD Drafting</span>
+            <h2 class="section-title section-title-light" id="cad-heading">
+              Accurate drawings built for real parts &amp; projects.
+            </h2>
+            <p class="cad-lead">
+              Whether you need clean academic engineering sheets, manufacturing blueprints, or a 3D mechanical concept model, share your rough sketch or dimensions and get crisp CAD deliverables.
+            </p>
+
+            <div class="cad-services-list">
+              <div class="cad-service-item">
+                <span class="cad-num">01</span>
+                <div>
+                  <h3>2D Engineering Drawings</h3>
+                  <p>Orthographic front, top, and side views with clean dimensioning, annotations, and section details.</p>
+                </div>
+              </div>
+              <div class="cad-service-item">
+                <span class="cad-num">02</span>
+                <div>
+                  <h3>3D Mechanical Models</h3>
+                  <p>Accurate parametric solid models for brackets, enclosures, assemblies, and custom wood or metal parts.</p>
+                </div>
+              </div>
+              <div class="cad-service-item">
+                <span class="cad-num">03</span>
+                <div>
+                  <h3>Isometric &amp; Presentation Views</h3>
+                  <p>Clean angled isometric renders and exploded views ready for client pitches, portfolios, and reports.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="format-chips" aria-label="Supported file formats">
+              <span class="format-chip">DWG</span>
+              <span class="format-chip">DXF</span>
+              <span class="format-chip">STEP</span>
+              <span class="format-chip">STL</span>
+              <span class="format-chip">PDF</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="btn btn-orange btn-lg" id="add-cad-quote-btn">
+                Add Custom CAD to Cart
+              </button>
+              <a
+                href="https://www.instagram.com/cadwork.byhm/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost-light btn-lg"
+              >
+                DM @cadwork.byhm
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Order -->
+      <section class="section" id="how-to-order" aria-labelledby="order-heading">
+        <div class="container">
+          <span class="eyebrow">Simple Ordering</span>
+          <h2 class="section-title" id="order-heading">Three steps from pick to doorstep.</h2>
+
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-badge" aria-hidden="true">1</span>
+              <h3>Add your items</h3>
+              <p>Filter posters, wooden trays, or custom CAD drafting and add the pieces you want to your cart.</p>
+            </li>
+            <li class="step-card">
+              <span class="step-badge" aria-hidden="true">2</span>
+              <h3>Send your order summary</h3>
+              <p>Open your cart to generate an itemized order message with your name, city, and custom size or sketch note.</p>
+            </li>
+            <li class="step-card">
+              <span class="step-badge" aria-hidden="true">3</span>
+              <h3>Confirm &amp; dispatch</h3>
+              <p>We confirm stock, final shipping, or CAD timeline directly on WhatsApp or Instagram DM before processing.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand">
+              <img src="favicon.svg" alt="" class="brand-logo" width="42" height="42" />
+              <span class="brand-text">
+                <span class="brand-name" style="color: #ffffff;">CAD work.byHM</span>
+                <span class="brand-sub" style="color: rgba(203,213,225,0.75);">@cadwork.byhm</span>
+              </span>
+            </div>
+            <p class="footer-brand-desc">
+              Mechanical CAD drafting (2D drawings, 3D models, isometric views), framed car &amp; superhero posters, minimalist quote frames, and handcrafted wooden trays.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <a href="#products">Products</a>
+            <a href="#cad-services">CAD Drafting</a>
+            <a href="#how-to-order">How to Order</a>
+            <a href="https://www.instagram.com/cadwork.byhm/" target="_blank" rel="noopener noreferrer">Instagram (@cadwork.byhm)</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 CAD work.byHM. All rights reserved.</span>
+          <span>Live catalog powered by Google Sheets</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Backdrop & Slide-Over Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+      <div class="drawer-header">
+        <h2 id="cart-title">Your Order Cart</h2>
+        <button type="button" class="icon-close-btn" id="close-cart-btn" aria-label="Close cart">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="cart-items"></div>
+
+      <div class="drawer-footer" id="cart-footer">
+        <div class="checkout-fields">
+          <input type="text" id="cust-name" class="checkout-input" placeholder="Your name (optional)" />
+          <input type="text" id="cust-city" class="checkout-input" placeholder="City / area (optional)" />
+          <input type="text" id="cust-note" class="checkout-input checkout-note" placeholder="Custom note (frame size, CAD sketch, etc.)" />
+        </div>
+
+        <div class="subtotal-row">
+          <span>Estimated Subtotal</span>
+          <strong id="cart-subtotal">₹0</strong>
+        </div>
+
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-whatsapp btn-lg btn-full" id="checkout-whatsapp-btn">
+            Order on WhatsApp
+          </button>
+          <a
+            href="https://www.instagram.com/cadwork.byhm/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-full"
+            id="checkout-ig-link"
+          >
+            Copy Order &amp; Open Instagram DM
+          </a>
+        </div>
+        <p class="order-hint" id="order-hint">
+          Prices and shipping are confirmed when we reply to your order.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-backdrop" id="quick-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card">
+        <button type="button" class="icon-close-btn modal-close-abs" id="close-modal-btn" aria-label="Close product view">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal-media">
+          <img id="modal-image" src="" alt="" />
+        </div>
+        <div class="modal-content">
+          <span class="product-category" id="modal-category"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-price" id="modal-price"></p>
+          <span class="modal-size-pill" id="modal-size"></span>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-navy btn-lg btn-full" id="modal-add-btn">Add to Cart</button>
+            <button type="button" class="btn btn-outline btn-full" id="modal-buy-now-btn">Order This Item Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

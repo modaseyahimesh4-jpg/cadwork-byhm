@@ -1,0 +1,112 @@
+[
+  {
+    "id": "q-simplicity",
+    "name": "Simplicity Quote Frame",
+    "category": "Quote Posters",
+    "price": 499,
+    "size": "A4 (8x12 in)",
+    "badge": "Bestseller",
+    "in_stock": "Yes",
+    "image": "assets/quote-simplicity.jpg",
+    "description": "Simplicity is about subtracting the obvious and adding the meaningful. Printed on thick matte stock inside a sleek black frame."
+  },
+  {
+    "id": "q-focus",
+    "name": "Focus & Productivity Frame",
+    "category": "Quote Posters",
+    "price": 499,
+    "size": "A4 (8x12 in)",
+    "badge": "",
+    "in_stock": "Yes",
+    "image": "assets/quote-focus.jpg",
+    "description": "Focus on being productive instead of busy. Clean minimalist typography designed for study desks and modern workspaces."
+  },
+  {
+    "id": "q-steps",
+    "name": "Small Steps Every Day Frame",
+    "category": "Quote Posters",
+    "price": 499,
+    "size": "A4 (8x12 in)",
+    "badge": "Popular",
+    "in_stock": "Yes",
+    "image": "assets/quote-steps.jpg",
+    "description": "Daily motivation in crisp black matte framing. Pairs naturally on a wooden shelf or gallery wall."
+  },
+  {
+    "id": "q-courage",
+    "name": "Courage Under Pressure Frame",
+    "category": "Quote Posters",
+    "price": 499,
+    "size": "A4 (8x12 in)",
+    "badge": "",
+    "in_stock": "Yes",
+    "image": "assets/quote-courage.jpg",
+    "description": "Courage is grace under pressure. Refined serif typography bordered in a crisp hairline print and matte black frame."
+  },
+  {
+    "id": "c-lambo",
+    "name": "Lamborghini Gintani Frame",
+    "category": "Car Posters",
+    "price": 699,
+    "size": "A3 (12x18 in)",
+    "badge": "Bestseller",
+    "in_stock": "Yes",
+    "image": "assets/car-supercar.jpg",
+    "description": "Premium monochrome Italian supercar framed poster built for car enthusiasts, workspaces, and modern bedrooms."
+  },
+  {
+    "id": "c-shelby",
+    "name": "Shelby GT500 Muscle Frame",
+    "category": "Car Posters",
+    "price": 699,
+    "size": "A3 (12x18 in)",
+    "badge": "New",
+    "in_stock": "Yes",
+    "image": "assets/car-muscle.jpg",
+    "description": "Moody dark-studio classic muscle car wall print housed in a solid matte black frame."
+  },
+  {
+    "id": "c-bmw-m4",
+    "name": "BMW M4 Coupe Frame",
+    "category": "Car Posters",
+    "price": 699,
+    "size": "A3 (12x18 in)",
+    "badge": "",
+    "in_stock": "Yes",
+    "image": "assets/car-coupe.jpg",
+    "description": "Editorial silver coupe side-three-quarter artwork printed crisp on heavy matte paper and framed ready to hang."
+  },
+  {
+    "id": "s-marvel",
+    "name": "Superhero Series Frame",
+    "category": "Superhero Posters",
+    "price": 649,
+    "size": "A3 (12x18 in)",
+    "badge": "Popular",
+    "in_stock": "Yes",
+    "image": "assets/superhero-poster.jpg",
+    "description": "Bold graphic comic-inspired artwork in rich red, charcoal, and cream tones inside a clean black gallery frame."
+  },
+  {
+    "id": "w-tray-walnut",
+    "name": "Handcrafted Wooden Tray",
+    "category": "Wooden Trays",
+    "price": 899,
+    "size": "12 x 8 in",
+    "badge": "Limited",
+    "in_stock": "Yes",
+    "image": "assets/wooden-tray.jpg",
+    "description": "Smooth beveled solid wood organizer and serving tray for coffee corners, study desks, and everyday essentials."
+  },
+  {
+    "id": "cad-2d3d",
+    "name": "Custom Mechanical CAD Drafting",
+    "category": "CAD Services",
+    "price": 799,
+    "size": "2D / 3D / Iso",
+    "badge": "Custom",
+    "in_stock": "Yes",
+    "image": "assets/cad-drafting.jpg",
+    "description": "Precision 2D engineering drawings, 3D models, and isometric views delivered as PDF, DXF, DWG, or STEP files."
+  }
+]

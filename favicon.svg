@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#0D1F3C"/>
+  <!-- Isometric cube matching @cadwork.byhm logo -->
+  <polygon points="32,14 48,23 32,32 16,23" fill="#38BDF8"/>
+  <polygon points="16,23 32,32 32,50 16,41" fill="#1D4ED8"/>
+  <polygon points="48,23 32,32 32,50 48,41" fill="#F97316"/>
+  <polyline points="32,14 48,23 48,41 32,50 16,41 16,23 32,14" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+  <polyline points="16,23 32,32 48,23" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="32" y1="32" x2="32" y2="50" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>
