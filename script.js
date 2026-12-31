@@ -14,7 +14,7 @@
     SHEET_CSV_URL: '',
     WHATSAPP_NUMBER: '',
     INSTAGRAM_URL: 'https://www.instagram.com/cadwork.byhm/',
-    CART_STORAGE_KEY: 'cadwork_byhm_cart_v1',
+    CART_STORAGE_KEY: 'cadwork_byhm_cart_v2',
   };
 
   let allProducts = [];
@@ -52,6 +52,8 @@
   const modalCategory = document.getElementById('modal-category');
   const modalTitle = document.getElementById('modal-title');
   const modalPrice = document.getElementById('modal-price');
+  const modalOriginalPrice = document.getElementById('modal-original-price');
+  const modalDiscountPill = document.getElementById('modal-discount-pill');
   const modalSize = document.getElementById('modal-size');
   const modalDesc = document.getElementById('modal-desc');
   const modalAddBtn = document.getElementById('modal-add-btn');
@@ -107,9 +109,25 @@
     }
   }
 
+  function isVisible(product) {
+    if (product.show_on_site === undefined || product.show_on_site === '') return true;
+    const val = String(product.show_on_site).trim().toLowerCase();
+    return val !== 'no' && val !== 'false' && val !== '0' && val !== 'hidden';
+  }
+
   function isInStock(product) {
     const val = String(product.in_stock ?? 'Yes').trim().toLowerCase();
     return val !== 'no' && val !== 'false' && val !== '0' && val !== 'out of stock';
+  }
+
+  function getDiscountInfo(product) {
+    const price = Number(product.price) || 0;
+    const original = Number(String(product.original_price ?? '').replace(/[^\d.]/g, '')) || 0;
+    if (original > price && price > 0) {
+      const percent = Math.round(((original - price) / original) * 100);
+      return { original, percent };
+    }
+    return null;
   }
 
   /* RFC-4180 compliant CSV parser for published Google Sheets */
@@ -164,6 +182,7 @@
         });
         obj.id = obj.id || `item-${idx + 1}`;
         obj.price = Number(String(obj.price || '0').replace(/[^\d.]/g, '')) || 0;
+        obj.original_price = Number(String(obj.original_price || '').replace(/[^\d.]/g, '')) || 0;
         return obj;
       })
       .filter((item) => item.name);
@@ -176,7 +195,7 @@
         const res = await fetch(CONFIG.SHEET_CSV_URL, { cache: 'no-store' });
         if (!res.ok) throw new Error('Sheet fetch failed');
         const csvText = await res.text();
-        const parsed = parseCSV(csvText);
+        const parsed = parseCSV(csvText).filter(isVisible);
         if (parsed.length > 0) {
           allProducts = parsed;
           sourceDot.classList.add('is-live');
@@ -193,7 +212,8 @@
     try {
       const res = await fetch('products.json');
       if (!res.ok) throw new Error('Fallback fetch failed');
-      allProducts = await res.json();
+      const data = await res.json();
+      allProducts = Array.isArray(data) ? data.filter(isVisible) : [];
       sourceLabel.textContent = 'Studio Catalog';
     } catch {
       allProducts = [];
@@ -203,9 +223,10 @@
     renderProducts();
   }
 
-  /* Dynamically include any new categories added via Google Sheet */
+  /* Dynamically include only visible categories */
   function rebuildCategoryPills() {
     const categories = ['All', ...new Set(allProducts.map((p) => p.category).filter(Boolean))];
+    if (!categories.includes(activeCategory)) activeCategory = 'All';
     filterPills.innerHTML = categories
       .map(
         (cat) => `
@@ -248,11 +269,24 @@
     productGrid.innerHTML = filtered
       .map((item) => {
         const available = isInStock(item);
+        const discount = getDiscountInfo(item);
         const badgeHtml = !available
           ? `<span class="product-badge is-soldout">Out of stock</span>`
           : item.badge
           ? `<span class="product-badge">${escapeHtml(item.badge)}</span>`
           : '';
+
+        const priceHtml = discount
+          ? `
+            <div class="price-stack">
+              <div class="price-top">
+                <span class="product-price">${formatINR(item.price)}</span>
+                <span class="price-original">${formatINR(discount.original)}</span>
+              </div>
+              <span class="discount-pill">${discount.percent}% OFF</span>
+            </div>
+          `
+          : `<span class="product-price">${formatINR(item.price)}</span>`;
 
         return `
           <article class="product-card">
@@ -268,7 +302,7 @@
               <h3 class="product-title" data-open-id="${escapeHtml(item.id)}">${escapeHtml(item.name)}</h3>
               <p class="product-desc">${escapeHtml(item.description || '')}</p>
               <div class="product-footer">
-                <span class="product-price">${formatINR(item.price)}</span>
+                ${priceHtml}
                 <button
                   type="button"
                   class="add-btn"
@@ -403,7 +437,7 @@
       cartItemsEl.innerHTML = `
         <div class="cart-empty">
           <h3>Your cart is empty</h3>
-          <p>Add framed posters, wooden trays, or CAD drafting services to get started.</p>
+          <p>Add A4 framed posters or custom CAD drafting services to get started.</p>
         </div>
       `;
       cartSubtotalEl.textContent = '₹0';
@@ -518,12 +552,24 @@
     if (!product) return;
     activeModalProduct = product;
     const available = isInStock(product);
+    const discount = getDiscountInfo(product);
 
     modalImage.src = product.image;
     modalImage.alt = product.name;
     modalCategory.textContent = product.category;
     modalTitle.textContent = product.name;
     modalPrice.textContent = formatINR(product.price);
+
+    if (discount) {
+      modalOriginalPrice.textContent = formatINR(discount.original);
+      modalOriginalPrice.hidden = false;
+      modalDiscountPill.textContent = `${discount.percent}% OFF`;
+      modalDiscountPill.hidden = false;
+    } else {
+      modalOriginalPrice.hidden = true;
+      modalDiscountPill.hidden = true;
+    }
+
     modalSize.textContent = product.size || 'Standard';
     modalDesc.textContent = product.description || '';
     modalAddBtn.disabled = !available;
